@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THE FAHS BOOKS</title>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #221301 0%, #2c1b0f 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header{
+      background: linear-gradient(to right, #8b6b61, #a1887f);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shine 3s infinite;
+    }
+    
+    .logo{
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+      position: relative;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .tagline{
+      font-style: italic;
+      color: #f5f5f5;
+      font-size: 1.3rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards 0.5s;
+    }
+    
+    nav {
+      background: #6d4c41;
+      padding: 1rem 0;
+      position: relative;
+    }
+    
+    nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #d7a86e, #8b6b61, #d7a86e);
+      transform: scaleX(0);
+      animation: expandLine 1s ease forwards 1s;
+    }
+    
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 2rem;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    nav a:hover::before {
+      left: 100%;
+    }
+    
+    nav a:hover {
+      background: #8b6b61;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .cont {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 70px;
+      padding: 40px 20px;
+      position: relative;
+    }
+    
+    .image-container {
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .image-container::before {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #8b6b61, #d7a86e, #8b6b61);
+      z-index: -1;
+      animation: pulseRing 3s ease-in-out infinite;
+      opacity: 0.3;
+    }
+    
+    .image-container::after {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      right: -15px;
+      bottom: -15px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, transparent, rgba(139, 107, 97, 0.3), transparent);
+      z-index: -2;
+      animation: rotate 20s linear infinite;
+    }
+    
+    .image-container img {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 10px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+                  0 0 60px rgba(215, 168, 110, 0.2);
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: brightness(1.05) contrast(1.1);
+    }
+    
+    .image-container img:hover {
+      transform: scale(1.05) rotate(5deg);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                  0 0 80px rgba(215, 168, 110, 0.3);
+    }
+
+    .text-container {
+      max-width: 500px;
+      opacity: 0;
+      transform: translateX(50px);
+      animation: slideInRight 1s ease forwards 0.8s;
+    }
+    
+    .text-container h1 {
+      font-size: 42px;
+      color: #faf4ec;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .text-container h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #d7a86e, #8b6b61);
+      border-radius: 2px;
+    }
+    
+    .text-container h1 span {
+      color: #d7a86e;
+      display: inline-block;
+      text-shadow: 0 0 10px rgba(215, 168, 110, 0.3);
+      position: relative;
+    }
+    
+    .text-container p {
+      color: #e8d8c8;
+      line-height: 1.8;
+      font-size: 18px;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .text-container p:nth-child(2) {
+      animation: fadeInUp 0.8s ease forwards 1.2s;
+    }
+    
+    .text-container p:nth-child(3) {
+      animation: fadeInUp 0.8s ease forwards 1.5s;
+    }
+    
+    .floating-books {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .floating-book {
+      position: absolute;
+      width: 40px;
+      height: 55px;
+      background: linear-gradient(135deg, #8b6b61, #6d4c41);
+      border-radius: 4px;
+      opacity: 0;
+      transform-origin: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: floatBook 20s linear infinite;
+    }
+    
+    footer {
+      background: linear-gradient(to right, #5d4037, #6d4c41);
+      color: white;
+      text-align: center;
+      padding: 3rem 0;
+      margin-top: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #d7a86e, #8b6b61, #d7a86e);
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .social-icons a {
+      color: white;
+      font-size: 1.8rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .social-icons a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.7s;
+    }
+    
+    .social-icons a:hover {
+      color: #d7a86e;
+      transform: translateY(-10px) scale(1.1);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3),
+                  0 0 30px rgba(215, 168, 110, 0.2);
+      background: rgba(255,255,255,0.15);
+    }
+    
+    .social-icons a:hover::before {
+      left: 100%;
+    }
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+    
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 0.4;
+      }
+    }
+    
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes shine {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+    
+    @keyframes expandLine {
+      to {
+        transform: scaleX(1);
+      }
+    }
+    
+    @keyframes floatBook {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    @keyframes glow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(215, 168, 110, 0.3),
+                     0 0 20px rgba(215, 168, 110, 0.2),
+                     0 0 30px rgba(215, 168, 110, 0.1);
+      }
+      50% {
+        text-shadow: 0 0 15px rgba(215, 168, 110, 0.5),
+                     0 0 25px rgba(215, 168, 110, 0.3),
+                     0 0 35px rgba(215, 168, 110, 0.2);
+      }
+    }
+    
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+     @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .quote-text {
+                font-size: 1.1rem;
+            }
+        }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo" id="mainLogo">THE FAHS BOOKS</div>
+      <div class="tagline">Where Stories Come to Life</div>
+    </div>
+  </header>
+  
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="Espa-Pers.html">Home</a></li>
+        <li><a href="Mainphilo.html">Philosophy</a></li>
+        <li><a href="Fantasy Books.html">Fantasy</a></li>
+        <li><a href="Relegious.html">Religious</a></li>
+        <li><a href="children books.html">Children</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <div class="cont">
+    <div class="floating-books" id="floatingBooks"></div>
+    
+    <div class="image-container">
+      <img src="https://i.pinimg.com/1200x/a0/50/40/a050401a6437cba929b52f0d5eb1438e.jpg" 
+           alt="FAHS" 
+           id="profileImage" />
+    </div>
+    
+    <div class="text-container">
+      <h1>Hey I'm <span id="nameSpan">FAHS</span></h1>
+      <p>Discover amazing books at symbolic prices. Each book comes with a detailed summary to give you a perfect preview of its content.</p>
+      <p>Whether you're a philosophy enthusiast, fantasy lover, or looking for children's stories, we have something special for every reader.</p>
+    </div>
+  </div>
+  
+  <footer>
+    <div class="container">
+      <div class="logo" style="font-size: 2.5rem; margin-bottom: 1.5rem;">THE FAHS BOOKS</div>
+      <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #e8d8c8;">Thank you for visiting our literary world</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=100077493904053"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/rimirimi5505?igsh=MWxnazU0MWM0Y3h1ZA=="><i class="fab fa-instagram"></i></a>
+        <a href="tel:+212645-831340"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin-top: 2rem; color: #d7ccc8;">&copy; 2025 THE FAHS BOOKS. All stories reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Animation 1: Livres flottants en arrière-plan
+    function createFloatingBooks() {
+      const container = document.getElementById('floatingBooks');
+      const bookCount = 8;
+      
+      for (let i = 0; i < bookCount; i++) {
+        const book = document.createElement('div');
+        book.className = 'floating-book';
+        
+        // Position aléatoire
+        const left = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = 15 + Math.random() * 15;
+        const size = 30 + Math.random() * 30;
+        
+        // Styles
+        book.style.left = `${left}%`;
+        book.style.width = `${size}px`;
+        book.style.height = `${size * 1.4}px`;
+        book.style.animationDelay = `${delay}s`;
+        book.style.animationDuration = `${duration}s`;
+        
+        // Couleur aléatoire
+        const colors = [
+          'linear-gradient(135deg, #8b6b61, #6d4c41)',
+          'linear-gradient(135deg, #a1887f, #8b6b61)',
+          'linear-gradient(135deg, #6d4c41, #5d4037)',
+          'linear-gradient(135deg, #d7a86e, #b08968)'
+        ];
+        book.style.background = colors[Math.floor(Math.random() * colors.length)];
+        
+        container.appendChild(book);
+      }
+    }
+    
+    // Animation 2: Effet spécial au clic sur l'image
+    document.getElementById('profileImage').addEventListener('click', function() {
+      // Effet de particules
+      createParticles(this.getBoundingClientRect().left + 160, this.getBoundingClientRect().top + 160);
+      
+      // Animation de rebond
+      this.style.animation = 'none';
+      void this.offsetWidth;
+      this.style.animation = 'bounce 0.5s ease';
+      
+      // Animation du nom
+      const nameSpan = document.getElementById('nameSpan');
+      nameSpan.style.animation = 'none';
+      void nameSpan.offsetWidth;
+      nameSpan.style.animation = 'glow 1s ease';
+      
+      // Effet sonore visuel (ondes)
+      createRippleEffect(this);
+    });
+    
+    // Effet de particules
+    function createParticles(x, y) {
+      const particleCount = 20;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.width = '8px';
+        particle.style.height = '8px';
+        particle.style.borderRadius = '50%';
+        particle.style.background = `hsl(${Math.random() * 60 + 20}, 70%, 60%)`;
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.pointerEvents = 'none';
+        particle.style.zIndex = '1000';
+        
+        document.body.appendChild(particle);
+        
+        // Animation aléatoire
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 3;
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        
+        let posX = x;
+        let posY = y;
+        let opacity = 1;
+        
+        function animateParticle() {
+          posX += vx;
+          posY += vy;
+          opacity -= 0.03;
+          
+          particle.style.left = `${posX}px`;
+          particle.style.top = `${posY}px`;
+          particle.style.opacity = opacity;
+          
+          if (opacity > 0) {
+            requestAnimationFrame(animateParticle);
+          } else {
+            particle.remove();
+          }
+        }
+        
+        animateParticle();
+      }
+    }
+    
+    // Effet d'ondes
+    function createRippleEffect(element) {
+      const ripple = document.createElement('div');
+      ripple.style.position = 'absolute';
+      ripple.style.borderRadius = '50%';
+      ripple.style.border = '2px solid rgba(215, 168, 110, 0.5)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.zIndex = '1';
+      
+      const rect = element.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      
+      ripple.style.width = '0';
+      ripple.style.height = '0';
+      ripple.style.left = `${rect.width / 2}px`;
+      ripple.style.top = `${rect.height / 2}px`;
+      
+      element.style.position = 'relative';
+      element.appendChild(ripple);
+      
+      // Animation
+      let currentSize = 0;
+      const maxSize = size * 1.5;
+      
+      function expandRipple() {
+        currentSize += 15;
+        ripple.style.width = `${currentSize}px`;
+        ripple.style.height = `${currentSize}px`;
+        ripple.style.left = `${rect.width / 2 - currentSize / 2}px`;
+        ripple.style.top = `${rect.height / 2 - currentSize / 2}px`;
+        ripple.style.opacity = 1 - (currentSize / maxSize);
+        
+        if (currentSize < maxSize) {
+          requestAnimationFrame(expandRipple);
+        } else {
+          ripple.remove();
+        }
+      }
+      
+      expandRipple();
+    }
+    
+    // Animation 3: Effet de survol sur les liens
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-8px) scale(1.1)';
+      });
+      
+      link.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+    // Animation 5: Changement de couleur du nom FAHS
+    const nameSpan = document.getElementById('nameSpan');
+    const colors = ['#d7a86e', '#a1887f', '#8b6b61', '#f5c987'];
+    let colorIndex = 0;
+    
+    setInterval(() => {
+      nameSpan.style.color = colors[colorIndex];
+      colorIndex = (colorIndex + 1) % colors.length;
+    }, 2000);
+    
+    // Animation 6: Effet de parallaxe sur le défilement
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const rate = scrolled * -0.5;
+      document.querySelector('.image-container').style.transform = `translateY(${rate}px)`;
+    });
+    
+    // Initialisation des animations
+    document.addEventListener('DOMContentLoaded', () => {
+      createFloatingBooks();
+      
+      // Animation d'entrée progressive
+      setTimeout(() => {
+        document.querySelector('.image-container').style.opacity = '1';
+      }, 300);
+      
+      // Message de bienvenue dans la console
+      console.log('%c📚 Bienvenue chez THE FAHS BOOKS 📚', 
+        'color: #d7a86e; font-size: 16px; font-weight: bold;');
+      console.log('%cExplorez notre collection littéraire!', 
+        'color: #8b6b61; font-size: 14px;');
+    });
+    
+    // Animation 7: Effet de neige de pages
+    function createPageSnow() {
+      const pagesContainer = document.createElement('div');
+      pagesContainer.style.position = 'fixed';
+      pagesContainer.style.top = '0';
+      pagesContainer.style.left = '0';
+      pagesContainer.style.width = '100%';
+      pagesContainer.style.height = '100%';
+      pagesContainer.style.pointerEvents = 'none';
+      pagesContainer.style.zIndex = '-1';
+      document.body.appendChild(pagesContainer);
+      
+      // Créer quelques pages flottantes
+      for (let i = 0; i < 15; i++) {
+        const page = document.createElement('div');
+        page.style.position = 'absolute';
+        page.style.width = '30px';
+        page.style.height = '40px';
+        page.style.background = 'rgba(255, 255, 255, 0.1)';
+        page.style.borderRadius = '2px';
+        page.style.transform = `rotate(${Math.random() * 90}deg)`;
+        page.style.opacity = '0';
+        
+        // Position aléatoire
+        page.style.left = `${Math.random() * 100}%`;
+        page.style.top = `${Math.random() * -100}px`;
+        
+        pagesContainer.appendChild(page);
+        
+        // Animation
+        animatePage(page);
+      }
+      
+      function animatePage(page) {
+        let x = parseFloat(page.style.left);
+        let y = parseFloat(page.style.top);
+        const speedY = 0.5 + Math.random() * 0.5;
+        const speedX = (Math.random() - 0.5) * 0.5;
+        const rotation = parseFloat(page.style.transform.match(/rotate\(([^)]+)\)/)[1]);
+        const rotationSpeed = (Math.random() - 0.5) * 2;
+        
+        function fall() {
+          y += speedY;
+          x += speedX;
+          const newRotation = rotation + rotationSpeed;
+          
+          page.style.top = `${y}px`;
+          page.style.left = `${x}%`;
+          page.style.transform = `rotate(${newRotation}deg)`;
+          page.style.opacity = Math.min(1, y / 200);
+          
+          if (y < window.innerHeight + 100) {
+            requestAnimationFrame(fall);
+          } else {
+            // Réinitialiser la position
+            page.style.top = `${Math.random() * -100}px`;
+            page.style.left = `${Math.random() * 100}%`;
+            setTimeout(() => {
+              fall();
+            }, 100);
+          }
+        }
+        
+        setTimeout(() => {
+          fall();
+        }, Math.random() * 5000);
+      }
+    }
+    
+    // Démarrer l'animation de neige de pages
+    createPageSnow();
+  </script>
+</body>
+</html>
